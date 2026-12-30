@@ -35,6 +35,11 @@ body {
     color var(--motion-duration-short-4) var(--motion-easing-standard);
 }
 
+strong,
+b {
+  font-weight: var(--md-ref-typeface-weight-semibold);
+}
+
 button,
 input,
 textarea,

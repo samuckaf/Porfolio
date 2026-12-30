@@ -175,14 +175,14 @@
   --md-sys-typescale-title-medium-emphasized-font: var(--md-ref-typeface-plain);
   --md-sys-typescale-title-medium-emphasized-size: var(--md-sys-typescale-title-medium-size);
   --md-sys-typescale-title-medium-emphasized-line-height: var(--md-sys-typescale-title-medium-line-height);
-  --md-sys-typescale-title-medium-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-title-medium-emphasized-weight: var(--md-ref-typeface-weight-semibold);
   --md-sys-typescale-title-medium-emphasized-tracking: var(--md-sys-typescale-title-medium-tracking);
   --md-sys-typescale-title-medium-emphasized-opsz: 16;
 
   --md-sys-typescale-title-small-emphasized-font: var(--md-ref-typeface-plain);
   --md-sys-typescale-title-small-emphasized-size: var(--md-sys-typescale-title-small-size);
   --md-sys-typescale-title-small-emphasized-line-height: var(--md-sys-typescale-title-small-line-height);
-  --md-sys-typescale-title-small-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-title-small-emphasized-weight: var(--md-ref-typeface-weight-semibold);
   --md-sys-typescale-title-small-emphasized-tracking: var(--md-sys-typescale-title-small-tracking);
   --md-sys-typescale-title-small-emphasized-opsz: 14;
 
@@ -212,21 +212,21 @@
   --md-sys-typescale-label-large-emphasized-font: var(--md-ref-typeface-plain);
   --md-sys-typescale-label-large-emphasized-size: var(--md-sys-typescale-label-large-size);
   --md-sys-typescale-label-large-emphasized-line-height: var(--md-sys-typescale-label-large-line-height);
-  --md-sys-typescale-label-large-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-label-large-emphasized-weight: var(--md-ref-typeface-weight-semibold);
   --md-sys-typescale-label-large-emphasized-tracking: var(--md-sys-typescale-label-large-tracking);
   --md-sys-typescale-label-large-emphasized-opsz: 14;
 
   --md-sys-typescale-label-medium-emphasized-font: var(--md-ref-typeface-plain);
   --md-sys-typescale-label-medium-emphasized-size: var(--md-sys-typescale-label-medium-size);
   --md-sys-typescale-label-medium-emphasized-line-height: var(--md-sys-typescale-label-medium-line-height);
-  --md-sys-typescale-label-medium-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-label-medium-emphasized-weight: var(--md-ref-typeface-weight-semibold);
   --md-sys-typescale-label-medium-emphasized-tracking: var(--md-sys-typescale-label-medium-tracking);
   --md-sys-typescale-label-medium-emphasized-opsz: 12;
 
   --md-sys-typescale-label-small-emphasized-font: var(--md-ref-typeface-plain);
   --md-sys-typescale-label-small-emphasized-size: var(--md-sys-typescale-label-small-size);
   --md-sys-typescale-label-small-emphasized-line-height: var(--md-sys-typescale-label-small-line-height);
-  --md-sys-typescale-label-small-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-label-small-emphasized-weight: var(--md-ref-typeface-weight-semibold);
   --md-sys-typescale-label-small-emphasized-tracking: var(--md-sys-typescale-label-small-tracking);
   --md-sys-typescale-label-small-emphasized-opsz: 11;
 }
@@ -317,7 +317,7 @@
   font-size: clamp(var(--md-sys-typescale-display-small-size), 4.6vw, var(--md-sys-typescale-display-large-size));
   line-height: clamp(var(--md-sys-typescale-display-small-line-height), 5.1vw, var(--md-sys-typescale-display-large-line-height));
   letter-spacing: -0.025em;
-  font-weight: var(--md-ref-typeface-weight-bold);
+  font-weight: var(--md-ref-typeface-weight-semibold);
   font-variation-settings: "opsz" 72;
 }
 
@@ -326,6 +326,6 @@
   font-size: clamp(var(--md-sys-typescale-headline-small-size), 3vw, var(--md-sys-typescale-headline-large-size));
   line-height: clamp(var(--md-sys-typescale-headline-small-line-height), 3.6vw, var(--md-sys-typescale-headline-large-line-height));
   letter-spacing: -0.02em;
-  font-weight: var(--md-ref-typeface-weight-bold);
+  font-weight: var(--md-ref-typeface-weight-semibold);
   font-variation-settings: "opsz" var(--md-sys-typescale-headline-large-opsz);
 }

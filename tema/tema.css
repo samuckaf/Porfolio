@@ -27,7 +27,7 @@
 .panel-head h1 {
   font-size: var(--md-sys-typescale-headline-small-emphasized-size);
   line-height: var(--md-sys-typescale-headline-small-emphasized-line-height);
-  font-weight: var(--md-ref-typeface-weight-bold);
+  font-weight: var(--md-ref-typeface-weight-semibold);
   letter-spacing: var(--md-sys-typescale-headline-small-emphasized-tracking);
   margin-bottom: var(--md-sys-space-100);
 }
@@ -193,7 +193,7 @@
 .preview-header-row h2 {
   font-size: var(--md-sys-typescale-title-large-emphasized-size);
   line-height: var(--md-sys-typescale-title-large-emphasized-line-height);
-  font-weight: var(--md-ref-typeface-weight-bold);
+  font-weight: var(--md-ref-typeface-weight-semibold);
 }
 
 .mode-badge,

@@ -26,7 +26,7 @@
   font-family: var(--md-sys-typescale-title-large-emphasized-font);
   font-size: var(--md-sys-typescale-title-large-emphasized-size);
   line-height: var(--md-sys-typescale-title-large-emphasized-line-height);
-  font-weight: var(--md-ref-typeface-weight-bold);
+  font-weight: var(--md-ref-typeface-weight-semibold);
   letter-spacing: -0.02em;
   font-variation-settings: "opsz" var(--md-sys-typescale-title-large-emphasized-opsz);
   color: var(--md-sys-color-on-surface);
@@ -164,6 +164,37 @@
 
 .footer-link:hover {
   color: var(--md-sys-color-on-surface);
+}
+
+.footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-space-150);
+}
+
+.footer-easter-egg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.28;
+  transition: opacity var(--motion-duration-short-4) var(--motion-easing-standard),
+    background-color var(--motion-duration-short-4) var(--motion-easing-standard),
+    color var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+.footer-easter-egg:hover,
+.footer-easter-egg:focus-visible {
+  opacity: 1;
+  color: var(--md-sys-color-primary);
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.footer-easter-egg .material-symbols-rounded {
+  font-size: 18px;
 }
 
 /* Responsive Navigation & Motion */
