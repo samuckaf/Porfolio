@@ -1,58 +1,39 @@
-# Portfólio · Samucka
+# Samucka · Portfólio
 
-Portfólio pessoal de **UI Designer** em evolução para **UX/UI Design**, construído com **Material Design 3**, tipografia **Google Sans Flex** e servidor local em **Node.js** sem dependências externas.
+Portfólio pessoal de **UI Designer** em evolução para **UX/UI Design**.
 
-## Estrutura do projeto
+[samucka.com](https://samucka.com) · [LinkedIn](https://www.linkedin.com/in/samucka/) · [Instagram](https://www.instagram.com/samucka.design) · [E-mail](mailto:contato@samucka.com)
 
-```text
-.
-├── assets/
-│   ├── css/
-│   │   ├── colors.css      # Paleta M3 claro/escuro (HCT), state layers e elevação
-│   │   ├── tokens.css      # Fundações de espaçamento, forma e movimento
-│   │   ├── typography.css  # Tokens e classes M3 (15 Baseline + 15 Emphasized)
-│   │   ├── base.css        # Reset, scrollbars, ícones e acessibilidade
-│   │   ├── layout.css      # Header, navegação, títulos de seção e rodapé
-│   │   ├── components.css  # Botões, cards, chips, split button, FAB, snackbar e tooltip
-│   │   └── portfolio.css   # Seções específicas da página inicial do portfólio
-│   ├── styles.css          # Ponto de entrada agregador (compatibilidade via @import)
-│   └── script.js           # Tema, filtros, split button, snackbar e tooltips
-├── tema/
-│   ├── index.html   # Página privada de edição de cores (Material Theme Builder)
-│   ├── tema.css     # Estilos do editor de tema
-│   └── tema.js      # Gerador HCT via @material/material-color-utilities
-├── tipografia/
-│   ├── index.html      # Estudo interativo de tipografia Material Design 3
-│   ├── tipografia.css  # Estilos do laboratório e escala tipográfica
-│   └── tipografia.js   # Simulador de eixos variáveis e tabela de 30 tokens
-├── index.html       # Página inicial do portfólio
-├── server.js        # Servidor HTTP local em Node.js + API local para salvar tema
-├── package.json
-└── .gitignore
-```
+---
 
-## Como executar localmente
+## Sobre
 
-Pré-requisito: [Node.js](https://nodejs.org/) (v18 ou superior).
+Espaço dedicado a reunir meus estudos de caso, processo de design e experimentos de interface. O projeto foi construído com foco em clareza, acessibilidade e consistência visual, seguindo os princípios do **Material Design 3**, com tipografia **Google Sans Flex**, tema claro/escuro e suporte a Português (BR) e Inglês.
 
-```bash
-node server.js
-```
+## Execução local
 
-Ou usando npm:
+Requer [Node.js](https://nodejs.org/) (v18 ou superior).
 
 ```bash
 npm start
 ```
 
-- **Portfólio:** `http://localhost:3000`
-- **Editor de tema Material Design 3:** `http://localhost:3000/tema`
-- **Estudo de Tipografia Material Design 3:** `http://localhost:3000/tipografia`
+ou:
 
-> No editor (`/tema`), você escolhe a cor semente, o esquema (`Tonal Spot`, `Expressive`, `Vibrant`, etc.) e o contraste usando o algoritmo oficial **HCT**. Ao clicar em **Salvar no Portfólio**, o servidor local atualiza os tokens diretamente em `assets/css/colors.css`.
+```bash
+node server.js
+```
 
-## Como personalizar
+---
 
-1. Atualize os links reais do **Figma**, **LinkedIn**, **Instagram** e e-mail em `index.html`.
-2. Substitua os cards modelo em `#projetos` pelos seus estudos de caso e imagens/mockups.
-3. Acesse `/tema` com o servidor local rodando para testar e salvar novas cores no `assets/css/colors.css`.
+## English
+
+Personal portfolio of **Samucka**, a **UI Designer** growing into **UX/UI Design**.
+
+Built to showcase case studies, design process, and interface explorations with a focus on clarity, accessibility, and visual consistency—following **Material Design 3**, **Google Sans Flex**, light/dark themes, and bilingual (PT-BR / EN) support.
+
+Live site: [samucka.com](https://samucka.com)
+
+---
+
+© Samucka
