@@ -446,10 +446,6 @@
    1.2 PROBLEM STATEMENT CALLOUT
 ========================= */
 .statement-callout {
-  padding: var(--md-sys-space-400);
-  border-radius: var(--md-sys-shape-corner-extra-large);
-  background-color: var(--md-sys-color-surface-container-high);
-  border-left: 4px solid var(--md-sys-color-primary);
   display: flex;
   flex-direction: column;
   gap: var(--md-sys-space-200);
@@ -513,49 +509,7 @@
 }
 
 .research-tablist {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--md-sys-space-100);
-}
-
-.case-tab-btn {
-  --state-color: var(--md-sys-color-on-surface);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 8px 16px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-full);
-  background-color: var(--md-sys-color-surface-container);
-  color: var(--md-sys-color-on-surface-variant);
-  font-size: var(--md-sys-typescale-label-large-size);
-  font-weight: var(--md-sys-typescale-label-large-weight);
-  line-height: var(--md-sys-typescale-label-large-line-height);
-  text-align: left;
-  position: relative;
-  overflow: hidden;
-  transition:
-    background-color var(--motion-duration-short-3) var(--motion-easing-standard),
-    color var(--motion-duration-short-3) var(--motion-easing-standard),
-    border-color var(--motion-duration-short-3) var(--motion-easing-standard);
-}
-
-.case-tab-btn:hover {
-  background-color: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
-}
-
-.case-tab-btn.is-active,
-.case-tab-btn[aria-selected="true"] {
-  background-color: var(--md-sys-color-primary);
-  border-color: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-}
-
-.case-tab-btn .material-symbols-rounded {
-  font-size: 18px;
+  max-width: 100%;
 }
 
 .research-panel {
@@ -921,7 +875,6 @@
   }
 
   .phase-banner,
-  .statement-callout,
   .research-panel,
   .roadmap-card,
   .case-footer-cta {

@@ -1,0 +1,390 @@
+/* Material Design 3 Navigation Rail (m3.material.io/components/navigation-rail/specs)
+   With smooth collapsed <-> expanded transition inspired by Agnus navdrawer.css
+   - Collapsed width: 96px (M3 Expressive spec)
+   - Expanded width: 240px (220dp-360dp range)
+   - Active indicator smoothly grows from 32px pill to 56px full pill
+   - Separate labels cross-fade & slide (.rail-label below <-> .indicator-label inside)
+*/
+
+body.has-nav-rail {
+  padding-left: 96px;
+  transition:
+    padding-left var(--motion-duration-short-4) var(--motion-easing-standard),
+    background-color var(--motion-duration-short-4) var(--motion-easing-standard),
+    color var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+body.has-nav-rail.rail-expanded {
+  padding-left: 240px;
+}
+
+@media (min-width: 600px) {
+  body.has-nav-rail .site-header.mobile-only-header {
+    display: none;
+  }
+
+  body.has-nav-rail .snackbar--fixo {
+    left: 120px;
+    transition: left var(--motion-duration-short-4) var(--motion-easing-standard);
+  }
+
+  body.has-nav-rail.rail-expanded .snackbar--fixo {
+    left: 264px;
+  }
+}
+
+.m3-nav-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 110;
+  width: 96px;
+  padding: 20px 20px 24px;
+  background-color: var(--md-sys-color-surface-container-low);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  user-select: none;
+  transition:
+    width var(--motion-duration-short-4) var(--motion-easing-standard),
+    padding var(--motion-duration-short-4) var(--motion-easing-standard),
+    transform var(--motion-duration-medium-1) var(--motion-easing-emphasized-decelerate),
+    background-color var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+.m3-nav-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.m3-nav-rail.is-expanded {
+  width: 240px;
+  padding: 20px 16px 24px;
+}
+
+/* Header slot: menu toggle + brand */
+.rail-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.m3-nav-rail.is-expanded .rail-header {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding-left: 4px;
+}
+
+.rail-toggle-btn {
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  border-radius: 24px !important;
+}
+
+.rail-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-medium-emphasized-size);
+  font-weight: var(--md-ref-typeface-weight-semibold);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  min-height: 40px;
+}
+
+.rail-brand-badge {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rail-brand-name {
+  display: none;
+  white-space: nowrap;
+}
+
+.m3-nav-rail.is-expanded .rail-brand-name {
+  display: inline;
+}
+
+/* Destinations list (always column, Agnus navdrawer pattern) */
+.rail-destinations {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  margin-block: auto;
+  list-style: none;
+  transition: gap var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+.m3-nav-rail.is-expanded .rail-destinations {
+  gap: 2px;
+}
+
+.rail-item {
+  --state-color: var(--md-sys-color-on-surface);
+  position: relative;
+  cursor: pointer;
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+  padding: 6px 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    height var(--motion-duration-short-4) var(--motion-easing-standard),
+    min-height var(--motion-duration-short-4) var(--motion-easing-standard),
+    padding var(--motion-duration-short-4) var(--motion-easing-standard),
+    color var(--motion-duration-short-3) var(--motion-easing-standard);
+}
+
+.m3-nav-rail.is-expanded .rail-item {
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+}
+
+.rail-indicator {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  height: 32px;
+  width: 100%;
+  min-width: 56px;
+  padding: 0 16px;
+  border-radius: 16px;
+  gap: 10px;
+  background-color: transparent;
+  transition: all var(--motion-duration-medium-2) var(--motion-easing-standard);
+}
+
+.m3-nav-rail.is-expanded .rail-indicator {
+  height: 100%;
+  border-radius: 28px;
+}
+
+.rail-indicator::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background-color: var(--state-color);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+.rail-indicator .material-symbols-rounded {
+  position: relative;
+  z-index: 1;
+  font-size: 24px;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  transition: font-variation-settings var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+/* Collapsed label (positioned below indicator) */
+.rail-label {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-short-4) var(--motion-easing-standard),
+    visibility 0s linear var(--motion-duration-short-1);
+}
+
+.m3-nav-rail.is-expanded .rail-label {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--motion-duration-short-1) var(--motion-easing-standard),
+    visibility 0s linear var(--motion-duration-short-1);
+}
+
+/* Expanded label (slides in smoothly inside indicator) */
+.indicator-label {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  line-height: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--motion-duration-short-4) var(--motion-easing-standard),
+    transform var(--motion-duration-short-3) var(--motion-easing-standard-accelerate),
+    visibility 0s linear var(--motion-duration-short-4);
+}
+
+.m3-nav-rail.is-expanded .indicator-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition:
+    opacity var(--motion-duration-medium-1) var(--motion-easing-standard),
+    transform var(--motion-duration-medium-1) var(--motion-easing-standard-decelerate),
+    visibility 0s;
+}
+
+.rail-item:hover .rail-indicator::after {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+
+.rail-item:focus-visible {
+  outline: none;
+}
+
+.rail-item:focus-visible .rail-indicator {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.rail-item:focus-visible .rail-indicator::after {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+
+.rail-item:active .rail-indicator::after {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+
+.m3-nav-rail.is-expanded .rail-item:active .rail-indicator {
+  width: calc(100% + 2px);
+}
+
+.rail-item.is-active,
+.rail-item[aria-current="location"] {
+  --state-color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+.rail-item.is-active .rail-indicator,
+.rail-item[aria-current="location"] .rail-indicator {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.rail-item.is-active .material-symbols-rounded,
+.rail-item[aria-current="location"] .material-symbols-rounded,
+.rail-item:hover .material-symbols-rounded {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Bottom utility slot: language & theme */
+.rail-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.m3-nav-rail.is-expanded .rail-footer {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding-left: 4px;
+}
+
+.rail-footer .btn.icon {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  border-radius: 24px;
+}
+
+.rail-footer .lang-toggle {
+  min-width: 48px;
+  height: 40px;
+  padding: 0 12px;
+}
+
+/* Scrim for modal rail on mobile */
+.nav-rail-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background-color: var(--md-sys-scrim);
+  opacity: 0;
+  transition: opacity var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+.nav-rail-scrim.is-open {
+  opacity: 1;
+}
+
+/* Tablet overlay behavior (600px - 1023px) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  body.has-nav-rail.rail-expanded {
+    padding-left: 96px;
+  }
+
+  body.has-nav-rail.rail-expanded .snackbar--fixo {
+    left: 120px;
+  }
+}
+
+/* Compact mobile (< 600px): top app bar + modal expanded Navigation Rail */
+@media (max-width: 599px) {
+  body.has-nav-rail,
+  body.has-nav-rail.rail-expanded {
+    padding-left: 0;
+  }
+
+  body.has-nav-rail .site-header.mobile-only-header {
+    display: block;
+  }
+
+  body.has-nav-rail .site-header.mobile-only-header .nav-actions-mobile {
+    display: flex;
+  }
+
+  .m3-nav-rail {
+    width: 260px;
+    padding: 20px 16px 24px;
+    transform: translateX(-100%);
+    border-radius: 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0;
+  }
+
+  .m3-nav-rail.is-mobile-open {
+    transform: translateX(0);
+    box-shadow: var(--md-sys-elevation-level3);
+  }
+}

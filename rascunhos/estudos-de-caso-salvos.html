@@ -1,0 +1,143 @@
+<!--
+  Rascunho salvo de estudos de caso e barra de filtros removidos da página inicial.
+  Para restaurar algum card, copie o <article> desejado para dentro de <div class="projects-grid"> em index.html.
+-->
+
+<!-- Barra de filtros (para usar quando houver 2 ou mais estudos de caso) -->
+<div class="m3-connected-group" role="group" aria-label="Filtrar projetos por categoria">
+  <button type="button" class="m3-connected-btn ativo" data-filter="all" aria-pressed="true">
+    <span class="material-symbols-rounded conn-check" aria-hidden="true">check_circle</span>
+    <span>Todos</span>
+  </button>
+  <button type="button" class="m3-connected-btn" data-filter="ux-ui" aria-pressed="false">
+    <span class="material-symbols-rounded conn-check" aria-hidden="true">psychology</span>
+    <span>UX/UI</span>
+  </button>
+  <button type="button" class="m3-connected-btn" data-filter="ui" aria-pressed="false">
+    <span class="material-symbols-rounded conn-check" aria-hidden="true">web</span>
+    <span>UI Design</span>
+  </button>
+  <button type="button" class="m3-connected-btn" data-filter="design-system" aria-pressed="false">
+    <span class="material-symbols-rounded conn-check" aria-hidden="true">widgets</span>
+    <span>Design System</span>
+  </button>
+</div>
+
+<!-- Modelo 01: Redesign de App Mobile -->
+<article class="m3-card surface-low project-card" data-category="ux-ui">
+  <div class="project-thumb" aria-hidden="true">
+    <div class="mock-phone">
+      <span class="mock-pill"></span>
+      <div class="mock-hero-box"></div>
+      <div class="mock-row">
+        <span></span>
+        <span></span>
+      </div>
+      <div class="mock-cta"></div>
+    </div>
+    <span class="thumb-badge">Modelo 01 · Mobile</span>
+  </div>
+
+  <div class="project-body">
+    <div class="project-meta">
+      <span class="m3-tag">UX/UI Case Study</span>
+      <span class="project-year">2026</span>
+    </div>
+    <h3>Redesign de App Mobile</h3>
+    <p>
+      Espaço reservado para estudo de caso completo: diagnóstico de fluxo atual, wireframes e nova interface focada em redução de atrito.
+    </p>
+    <ul class="tags">
+      <li>Figma</li>
+      <li>User Flow</li>
+      <li>Prototipagem</li>
+    </ul>
+    <div class="project-links">
+      <a href="#contato" class="btn tonal small">
+        <span>Ver no Figma</span>
+        <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+      </a>
+      <a href="#contato" class="btn text small">Processo</a>
+    </div>
+  </div>
+</article>
+
+<!-- Modelo 02: Biblioteca de Componentes M3 -->
+<article class="m3-card surface-low project-card" data-category="design-system">
+  <div class="project-thumb" aria-hidden="true">
+    <div class="mock-system-grid">
+      <div class="mock-token-card"></div>
+      <div class="mock-token-card accent"></div>
+      <div class="mock-btn-row">
+        <span class="pill"></span>
+        <span class="pill outline"></span>
+      </div>
+    </div>
+    <span class="thumb-badge">Modelo 02 · Sistema</span>
+  </div>
+
+  <div class="project-body">
+    <div class="project-meta">
+      <span class="m3-tag">Design System</span>
+      <span class="project-year">2026</span>
+    </div>
+    <h3>Biblioteca de Componentes M3</h3>
+    <p>
+      Apresentação de tokens de cor, escala tipográfica, variantes de botões, cards e estados acessíveis construídos com Auto Layout.
+    </p>
+    <ul class="tags">
+      <li>Material 3</li>
+      <li>Tokens</li>
+      <li>Auto Layout</li>
+    </ul>
+    <div class="project-links">
+      <a href="#contato" class="btn tonal small">
+        <span>Ver no Figma</span>
+        <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+      </a>
+      <a href="tipografia/" class="btn text small">Tipografia M3</a>
+    </div>
+  </div>
+</article>
+
+<!-- Modelo 03: Experiência Web & Dashboard -->
+<article class="m3-card surface-low project-card" data-category="ui">
+  <div class="project-thumb" aria-hidden="true">
+    <div class="mock-browser">
+      <div class="mock-browser-bar">
+        <i></i><i></i><i></i>
+      </div>
+      <div class="mock-browser-body">
+        <div class="mock-line wide"></div>
+        <div class="mock-line"></div>
+        <div class="mock-cards-mini">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <span class="thumb-badge">Modelo 03 · Web UI</span>
+  </div>
+
+  <div class="project-body">
+    <div class="project-meta">
+      <span class="m3-tag">UI Design</span>
+      <span class="project-year">2026</span>
+    </div>
+    <h3>Experiência Web &amp; Dashboard</h3>
+    <p>
+      Projeto focado em arquitetura visual, leitura rápida de métricas, responsividade e consistência entre desktop e mobile.
+    </p>
+    <ul class="tags">
+      <li>Web UI</li>
+      <li>Grid Responsivo</li>
+      <li>Hierarquia</li>
+    </ul>
+    <div class="project-links">
+      <a href="#contato" class="btn tonal small">
+        <span>Ver no Figma</span>
+        <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+      </a>
+      <a href="#contato" class="btn text small">Detalhes</a>
+    </div>
+  </div>
+</article>

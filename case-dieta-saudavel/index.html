@@ -16,28 +16,85 @@
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/layout.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/nav-rail.css" />
   <link rel="stylesheet" href="case.css" />
 </head>
-<body>
-  <header class="site-header is-scrolled" id="site-header">
-    <nav class="container nav" aria-label="Navegação do estudo de caso">
-      <a href="../" class="logo">
+<body class="has-nav-rail">
+  <aside class="m3-nav-rail" id="nav-rail" aria-label="Navegação principal">
+    <div class="rail-header">
+      <button type="button" class="btn icon standard rail-toggle-btn" id="rail-toggle" aria-label="Expandir navegação" aria-expanded="false" data-tooltip="Expandir navegação">
+        <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+      </button>
+      <a href="../#inicio" class="rail-brand" aria-label="Samucka">
+        <span class="rail-brand-badge" aria-hidden="true">
+          <span class="material-symbols-rounded fill">auto_awesome</span>
+        </span>
+        <span class="rail-brand-name">Samucka</span>
+      </a>
+    </div>
+
+    <nav class="rail-destinations" aria-label="Seções do portfólio">
+      <a href="../#inicio" class="rail-item">
+        <span class="rail-indicator">
+          <span class="material-symbols-rounded" aria-hidden="true">home</span>
+          <span class="indicator-label">Início</span>
+        </span>
+        <span class="rail-label">Início</span>
+      </a>
+      <a href="../#projetos" class="rail-item is-active" aria-current="page">
+        <span class="rail-indicator">
+          <span class="material-symbols-rounded" aria-hidden="true">book_ribbon</span>
+          <span class="indicator-label">Estudos de Caso</span>
+        </span>
+        <span class="rail-label">Case</span>
+      </a>
+      <a href="../#processo" class="rail-item">
+        <span class="rail-indicator">
+          <span class="material-symbols-rounded" aria-hidden="true">route</span>
+          <span class="indicator-label">Processo</span>
+        </span>
+        <span class="rail-label">Processo</span>
+      </a>
+      <a href="../#sobre" class="rail-item">
+        <span class="rail-indicator">
+          <span class="material-symbols-rounded" aria-hidden="true">person</span>
+          <span class="indicator-label">Sobre</span>
+        </span>
+        <span class="rail-label">Sobre</span>
+      </a>
+      <a href="../#contato" class="rail-item">
+        <span class="rail-indicator">
+          <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+          <span class="indicator-label">Contato</span>
+        </span>
+        <span class="rail-label">Contato</span>
+      </a>
+    </nav>
+
+    <div class="rail-footer">
+      <button type="button" class="btn icon standard theme-toggle" id="theme-toggle" aria-label="Alternar tema claro ou escuro" aria-pressed="false" data-tooltip="Ativar tema escuro">
+        <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="nav-rail-scrim" id="nav-rail-scrim" hidden></div>
+
+  <header class="site-header mobile-only-header" id="site-header">
+    <nav class="container nav" aria-label="Navegação mobile">
+      <button type="button" class="btn icon standard menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" data-tooltip="Abrir menu">
+        <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+      </button>
+
+      <a href="../#inicio" class="logo">
         <span class="logo-badge" aria-hidden="true">
           <span class="material-symbols-rounded fill">auto_awesome</span>
         </span>
         <span>Samucka</span>
       </a>
 
-      <div class="case-nav-actions">
-        <a href="../#projetos" class="btn tonal small">
-          <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
-          <span>Portfólio</span>
-        </a>
-        <a href="../#contato" class="btn text small hide-mobile">
-          <span class="material-symbols-rounded" aria-hidden="true">chat_bubble</span>
-          <span>Contato</span>
-        </a>
-        <button type="button" class="btn icon standard theme-toggle" id="theme-toggle" aria-label="Alternar tema claro ou escuro" aria-pressed="false" data-tooltip="Alternar tema">
+      <div class="nav-actions-mobile">
+        <button type="button" class="btn icon standard theme-toggle" id="theme-toggle-mobile" aria-label="Alternar tema claro ou escuro" aria-pressed="false" data-tooltip="Alternar tema">
           <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
         </button>
       </div>
@@ -49,8 +106,6 @@
     <section class="case-hero">
       <div class="container">
         <nav class="case-breadcrumb" aria-label="Caminho de navegação">
-          <a href="../">Início</a>
-          <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
           <a href="../#projetos">Estudos de Caso</a>
           <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
           <span aria-current="page">Dieta Saudável Sempre à Disposição</span>
@@ -338,53 +393,53 @@
             </div>
 
             <div class="research-tabs-wrap">
-              <div class="research-tablist" role="tablist" aria-label="Frentes da Pesquisa Secundária">
+              <div class="m3-connected-group research-tablist" role="tablist" aria-label="Frentes da Pesquisa Secundária">
                 <button
                   type="button"
-                  class="case-tab-btn is-active"
+                  class="m3-connected-btn case-tab-btn is-active ativo"
                   role="tab"
                   id="tab-frente-1"
                   aria-selected="true"
                   aria-controls="panel-frente-1"
                   tabindex="0"
                 >
-                  <span class="material-symbols-rounded" aria-hidden="true">clinical_notes</span>
+                  <span class="material-symbols-rounded conn-check" aria-hidden="true">clinical_notes</span>
                   <span>Frente 1 &middot; Adesão e Barreiras</span>
                 </button>
                 <button
                   type="button"
-                  class="case-tab-btn"
+                  class="m3-connected-btn case-tab-btn"
                   role="tab"
                   id="tab-frente-2"
                   aria-selected="false"
                   aria-controls="panel-frente-2"
                   tabindex="-1"
                 >
-                  <span class="material-symbols-rounded" aria-hidden="true">trending_up</span>
+                  <span class="material-symbols-rounded conn-check" aria-hidden="true">trending_up</span>
                   <span>Frente 2 &middot; Mercado e Hábitos</span>
                 </button>
                 <button
                   type="button"
-                  class="case-tab-btn"
+                  class="m3-connected-btn case-tab-btn"
                   role="tab"
                   id="tab-frente-3"
                   aria-selected="false"
                   aria-controls="panel-frente-3"
                   tabindex="-1"
                 >
-                  <span class="material-symbols-rounded" aria-hidden="true">health_and_safety</span>
+                  <span class="material-symbols-rounded conn-check" aria-hidden="true">health_and_safety</span>
                   <span>Frente 3 &middot; Operação e ANVISA</span>
                 </button>
                 <button
                   type="button"
-                  class="case-tab-btn"
+                  class="m3-connected-btn case-tab-btn"
                   role="tab"
                   id="tab-frente-4"
                   aria-selected="false"
                   aria-controls="panel-frente-4"
                   tabindex="-1"
                 >
-                  <span class="material-symbols-rounded" aria-hidden="true">compare</span>
+                  <span class="material-symbols-rounded conn-check" aria-hidden="true">compare</span>
                   <span>Frente 4 &middot; Benchmarking</span>
                 </button>
               </div>
@@ -751,6 +806,12 @@
         </section>
       </div>
     </div>
+
+    <div class="fab-anchor">
+      <button type="button" class="m3-fab" id="scroll-top-fab" aria-label="Voltar ao topo" data-tooltip="Voltar ao topo">
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>
+      </button>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -764,10 +825,6 @@
       </div>
     </div>
   </footer>
-
-  <button type="button" class="m3-fab" id="scroll-top-fab" aria-label="Voltar ao topo" data-tooltip="Voltar ao topo">
-    <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>
-  </button>
 
   <script src="../assets/script.js"></script>
   <script src="case.js"></script>

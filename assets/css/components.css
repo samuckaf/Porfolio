@@ -35,8 +35,7 @@
   transition:
     border-radius var(--motion-duration-short-2) var(--motion-easing-standard),
     background-color var(--motion-duration-short-4) var(--motion-easing-standard),
-    color var(--motion-duration-short-4) var(--motion-easing-standard),
-    box-shadow var(--motion-duration-short-4) var(--motion-easing-standard);
+    color var(--motion-duration-short-4) var(--motion-easing-standard);
 }
 
 :where(button.btn, a.btn):active {
@@ -141,22 +140,6 @@ a.channel-card:active::after {
   background-color: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
   --state-color: var(--md-sys-color-on-secondary-container);
-}
-
-.btn.elevated {
-  background-color: var(--md-sys-color-surface-container-low);
-  box-shadow: var(--md-sys-elevation-level1);
-  color: var(--md-sys-color-primary);
-  --state-color: var(--md-sys-color-primary);
-}
-
-.btn.elevated:hover {
-  box-shadow: var(--md-sys-elevation-level2);
-}
-
-.btn.elevated:active,
-.btn.elevated:focus-visible {
-  box-shadow: var(--md-sys-elevation-level1);
 }
 
 .btn.outline {
@@ -586,12 +569,22 @@ button.m3-connected-btn[aria-pressed="true"]:active {
 /* =========================
    FAB, SNACKBAR & TOOLTIP (AGNUS)
 ========================= */
+.fab-anchor {
+  position: sticky;
+  bottom: 0;
+  z-index: 90;
+  width: min(1350px, 95%);
+  margin-inline: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 0 40px;
+  margin-top: -96px;
+  pointer-events: none;
+}
+
 .m3-fab {
   --state-color: var(--md-sys-color-on-primary-container);
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 90;
+  position: relative;
   width: 56px;
   height: 56px;
   border: none;

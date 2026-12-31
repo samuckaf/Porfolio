@@ -11,6 +11,7 @@
     tabButtons.forEach((btn) => {
       const isSelected = btn === selectedBtn;
       btn.classList.toggle('is-active', isSelected);
+      btn.classList.toggle('ativo', isSelected);
       btn.setAttribute('aria-selected', String(isSelected));
       btn.setAttribute('tabindex', isSelected ? '0' : '-1');
     });
